@@ -1,0 +1,508 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>ProJersey Store — Tirupur Originals</title>
+  <link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@700;900&family=DM+Sans:wght@400;500&display=swap" rel="stylesheet"/>
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    :root {
+      --red: #e24b4a;
+      --dark: #0a0a0a;
+      --bg: #f5f4f0;
+      --card-bg: #ffffff;
+      --text: #1a1a1a;
+      --text-muted: #888780;
+      --border: rgba(0,0,0,0.1);
+      --radius: 12px;
+    }
+
+    body {
+      font-family: 'DM Sans', sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      min-height: 100vh;
+    }
+
+    /* NAV */
+    nav {
+      background: var(--dark);
+      padding: 0 2rem;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      height: 56px;
+      position: sticky;
+      top: 0;
+      z-index: 100;
+    }
+    .nav-logo {
+      font-family: 'Barlow Condensed', sans-serif;
+      font-size: 22px;
+      font-weight: 900;
+      color: #fff;
+      text-transform: uppercase;
+      letter-spacing: 1px;
+    }
+    .nav-logo span { color: var(--red); }
+    .nav-links {
+      display: flex;
+      gap: 24px;
+      list-style: none;
+    }
+    .nav-links a {
+      color: rgba(255,255,255,0.55);
+      text-decoration: none;
+      font-size: 13px;
+      font-weight: 500;
+      transition: color 0.2s;
+    }
+    .nav-links a:hover { color: #fff; }
+    .nav-cart {
+      background: var(--red);
+      color: #fff;
+      border: none;
+      padding: 8px 18px;
+      border-radius: 999px;
+      font-size: 13px;
+      font-weight: 500;
+      cursor: pointer;
+      font-family: 'DM Sans', sans-serif;
+    }
+
+    /* HERO */
+    .hero {
+      background: var(--dark);
+      padding: 4rem 2rem 3rem;
+      text-align: center;
+      position: relative;
+      overflow: hidden;
+    }
+    .hero::before {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background:
+        repeating-linear-gradient(90deg, rgba(255,255,255,0.025) 0 1px, transparent 1px 60px),
+        repeating-linear-gradient(0deg,  rgba(255,255,255,0.025) 0 1px, transparent 1px 60px);
+    }
+    .hero-content { position: relative; z-index: 1; }
+    .hero-eyebrow {
+      font-size: 11px;
+      letter-spacing: 3px;
+      color: var(--red);
+      text-transform: uppercase;
+      font-weight: 500;
+      margin-bottom: 14px;
+    }
+    .hero-title {
+      font-family: 'Barlow Condensed', sans-serif;
+      font-size: clamp(52px, 8vw, 88px);
+      font-weight: 900;
+      color: #fff;
+      line-height: 0.95;
+      text-transform: uppercase;
+      margin-bottom: 16px;
+    }
+    .hero-title span { color: var(--red); }
+    .hero-sub {
+      font-size: 15px;
+      color: rgba(255,255,255,0.45);
+      margin-bottom: 2.5rem;
+      max-width: 400px;
+      margin-left: auto;
+      margin-right: auto;
+    }
+    .hero-cta {
+      display: inline-block;
+      background: var(--red);
+      color: #fff;
+      padding: 12px 32px;
+      border-radius: 999px;
+      font-size: 14px;
+      font-weight: 500;
+      text-decoration: none;
+      transition: opacity 0.2s;
+    }
+    .hero-cta:hover { opacity: 0.85; }
+
+    /* STATS BAR */
+    .stats-bar {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      background: #111;
+    }
+    .stat {
+      text-align: center;
+      padding: 1.2rem 1rem;
+      border-right: 0.5px solid rgba(255,255,255,0.07);
+    }
+    .stat:last-child { border-right: none; }
+    .stat-num {
+      font-family: 'Barlow Condensed', sans-serif;
+      font-size: 30px;
+      font-weight: 900;
+      color: var(--red);
+      display: block;
+    }
+    .stat-lbl {
+      font-size: 11px;
+      color: rgba(255,255,255,0.35);
+      letter-spacing: 1px;
+      text-transform: uppercase;
+    }
+
+    /* FILTER TABS */
+    .filter-bar {
+      display: flex;
+      gap: 8px;
+      padding: 2rem 2rem 0;
+      max-width: 1100px;
+      margin: 0 auto;
+      flex-wrap: wrap;
+      align-items: center;
+    }
+    .filter-label {
+      font-size: 12px;
+      color: var(--text-muted);
+      font-weight: 500;
+      margin-right: 4px;
+      text-transform: uppercase;
+      letter-spacing: 1px;
+    }
+    .tab {
+      padding: 8px 20px;
+      border-radius: 999px;
+      font-size: 13px;
+      font-weight: 500;
+      cursor: pointer;
+      border: 1.5px solid var(--border);
+      color: var(--text-muted);
+      background: transparent;
+      font-family: 'DM Sans', sans-serif;
+      transition: all 0.18s;
+    }
+    .tab:hover { border-color: var(--red); color: var(--red); }
+    .tab.active { background: var(--red); border-color: var(--red); color: #fff; }
+
+    /* MAIN SECTION */
+    .section {
+      padding: 1.5rem 2rem 3rem;
+      max-width: 1100px;
+      margin: 0 auto;
+    }
+    .section-header {
+      display: flex;
+      align-items: baseline;
+      gap: 12px;
+      margin-bottom: 1.5rem;
+    }
+    .section-label {
+      font-family: 'Barlow Condensed', sans-serif;
+      font-size: 32px;
+      font-weight: 700;
+      text-transform: uppercase;
+      color: var(--text);
+      letter-spacing: 0.5px;
+    }
+    .count {
+      font-size: 13px;
+      color: var(--text-muted);
+    }
+
+    /* GRID */
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(210px, 1fr));
+      gap: 18px;
+    }
+
+    /* JERSEY CARD */
+    .card {
+      background: var(--card-bg);
+      border: 0.5px solid var(--border);
+      border-radius: var(--radius);
+      overflow: hidden;
+      cursor: pointer;
+      transition: transform 0.2s, box-shadow 0.2s;
+    }
+    .card:hover {
+      transform: translateY(-5px);
+      box-shadow: 0 12px 32px rgba(0,0,0,0.1);
+    }
+    .card-img {
+      height: 190px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      position: relative;
+    }
+    .jersey-emoji { font-size: 80px; filter: drop-shadow(0 4px 12px rgba(0,0,0,0.3)); }
+    .jersey-number {
+      position: absolute;
+      bottom: 14px;
+      left: 14px;
+      font-family: 'Barlow Condensed', sans-serif;
+      font-size: 42px;
+      font-weight: 900;
+      color: rgba(255,255,255,0.18);
+      line-height: 1;
+    }
+    .badge {
+      position: absolute;
+      top: 12px;
+      right: 12px;
+      font-size: 10px;
+      font-weight: 500;
+      padding: 3px 10px;
+      border-radius: 999px;
+      letter-spacing: 0.5px;
+    }
+    .badge-red    { background: var(--red); color: #fff; }
+    .badge-dark   { background: #222; color: #fff; }
+    .badge-gold   { background: #BA7517; color: #fff; }
+
+    .card-body { padding: 14px 16px 16px; }
+    .card-sport {
+      font-size: 10px;
+      letter-spacing: 2px;
+      text-transform: uppercase;
+      color: var(--text-muted);
+      margin-bottom: 4px;
+    }
+    .card-name {
+      font-family: 'Barlow Condensed', sans-serif;
+      font-size: 22px;
+      font-weight: 700;
+      color: var(--text);
+      text-transform: uppercase;
+      line-height: 1.1;
+      margin-bottom: 3px;
+    }
+    .card-team { font-size: 12px; color: var(--text-muted); }
+    .card-footer {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-top: 14px;
+      padding-top: 12px;
+      border-top: 0.5px solid var(--border);
+    }
+    .price { font-size: 20px; font-weight: 500; color: var(--text); }
+    .buy-btn {
+      padding: 7px 16px;
+      border-radius: 8px;
+      background: var(--dark);
+      color: #fff;
+      font-size: 12px;
+      font-weight: 500;
+      border: none;
+      cursor: pointer;
+      font-family: 'DM Sans', sans-serif;
+      transition: background 0.2s;
+    }
+    .buy-btn:hover { background: var(--red); }
+
+    /* EMPTY STATE */
+    .empty {
+      grid-column: 1 / -1;
+      text-align: center;
+      padding: 4rem 2rem;
+      color: var(--text-muted);
+      font-size: 15px;
+    }
+
+    /* CUSTOM ORDER BANNER */
+    .banner {
+      background: var(--dark);
+      margin: 0 2rem 3rem;
+      max-width: 1060px;
+      margin-left: auto;
+      margin-right: auto;
+      border-radius: var(--radius);
+      padding: 2.5rem;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 2rem;
+      flex-wrap: wrap;
+    }
+    .banner-text h2 {
+      font-family: 'Barlow Condensed', sans-serif;
+      font-size: 32px;
+      font-weight: 900;
+      color: #fff;
+      text-transform: uppercase;
+      margin-bottom: 6px;
+    }
+    .banner-text p { font-size: 14px; color: rgba(255,255,255,0.45); }
+    .banner-btn {
+      background: var(--red);
+      color: #fff;
+      border: none;
+      padding: 12px 28px;
+      border-radius: 999px;
+      font-size: 14px;
+      font-weight: 500;
+      cursor: pointer;
+      font-family: 'DM Sans', sans-serif;
+      white-space: nowrap;
+      transition: opacity 0.2s;
+    }
+    .banner-btn:hover { opacity: 0.85; }
+
+    /* FOOTER */
+    footer {
+      background: #111;
+      padding: 2rem;
+      text-align: center;
+    }
+    footer p { font-size: 13px; color: rgba(255,255,255,0.3); }
+    footer span { color: var(--red); }
+
+    /* RESPONSIVE */
+    @media (max-width: 600px) {
+      .stats-bar { grid-template-columns: repeat(2, 1fr); }
+      .nav-links  { display: none; }
+      .hero-title { font-size: 52px; }
+      .banner { flex-direction: column; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- NAV -->
+  <nav>
+    <div class="nav-logo">Pro<span>Jersey</span></div>
+    <ul class="nav-links">
+      <li><a href="#">Home</a></li>
+      <li><a href="#">Collections</a></li>
+      <li><a href="#">Custom Orders</a></li>
+      <li><a href="#">Shipping Info</a></li>
+      <li><a href="#">Contact</a></li>
+    </ul>
+    <button class="nav-cart">🛒 Cart (0)</button>
+  </nav>
+
+  <!-- HERO -->
+  <section class="hero">
+    <div class="hero-content">
+      <div class="hero-eyebrow">Tirupur Originals · Est. 2024</div>
+      <h1 class="hero-title">Pro<span>Jersey</span><br>Store</h1>
+      <p class="hero-sub">Premium sports jerseys crafted in Tirupur, India — shipped straight to your doorstep in the USA.</p>
+      <a href="#jerseys" class="hero-cta">Shop All Jerseys</a>
+    </div>
+  </section>
+
+  <!-- STATS -->
+  <div class="stats-bar">
+    <div class="stat"><span class="stat-num">200+</span><span class="stat-lbl">Jersey styles</span></div>
+    <div class="stat"><span class="stat-num">48hr</span><span class="stat-lbl">Custom print</span></div>
+    <div class="stat"><span class="stat-num">15+</span><span class="stat-lbl">Sports</span></div>
+    <div class="stat"><span class="stat-num">USA</span><span class="stat-lbl">Shipping</span></div>
+  </div>
+
+  <!-- FILTER TABS -->
+  <div class="filter-bar" id="jerseys">
+    <span class="filter-label">Filter:</span>
+    <button class="tab active" onclick="filter('all', this)">All</button>
+    <button class="tab" onclick="filter('cricket', this)">Cricket</button>
+    <button class="tab" onclick="filter('football', this)">Football</button>
+    <button class="tab" onclick="filter('basketball', this)">Basketball</button>
+    <button class="tab" onclick="filter('kabaddi', this)">Kabaddi</button>
+    <button class="tab" onclick="filter('hockey', this)">Hockey</button>
+  </div>
+
+  <!-- JERSEY GRID -->
+  <section class="section">
+    <div class="section-header">
+      <div class="section-label" id="section-label">All Jerseys</div>
+      <span class="count" id="count"></span>
+    </div>
+    <div class="grid" id="grid"></div>
+  </section>
+
+  <!-- CUSTOM ORDER BANNER -->
+  <div class="banner">
+    <div class="banner-text">
+      <h2>Need a custom jersey?</h2>
+      <p>Your name, number, and team — printed in 48 hours from our Tirupur factory.</p>
+    </div>
+    <button class="banner-btn" onclick="alert('Custom order form coming soon! Email us at hello@projersey.com')">Request Custom Order →</button>
+  </div>
+
+  <!-- FOOTER -->
+  <footer>
+    <p>© 2025 <span>ProJersey Store</span> · Made with care in Tirupur, Tamil Nadu, India · Ships to USA</p>
+    <p style="margin-top:6px">📧 hello@projersey.com &nbsp;|&nbsp; 📞 +91 421 000 0000</p>
+  </footer>
+
+  <script>
+    const jerseys = [
+      { id:1,  sport:'cricket',    name:'Test Classic',     team:'India National',         emoji:'🏏', price:'$29', badge:'Bestseller', badgeClass:'badge-red',  bg:'#1a2e0a', num:'10' },
+      { id:2,  sport:'cricket',    name:'IPL Pro',          team:'Chennai Super Kings',    emoji:'🏏', price:'$34', badge:'New',        badgeClass:'badge-dark', bg:'#2a2500', num:'7'  },
+      { id:3,  sport:'cricket',    name:'T20 Strike',       team:'Mumbai Indians',         emoji:'🏏', price:'$31', badge:'',           badgeClass:'',           bg:'#001a2e', num:'45' },
+      { id:4,  sport:'football',   name:'Premier Kit',      team:'FC Barcelona',           emoji:'⚽', price:'$39', badge:'',           badgeClass:'',           bg:'#0a1433', num:'10' },
+      { id:5,  sport:'football',   name:'World Cup',        team:'Brazil National',        emoji:'⚽', price:'$44', badge:'Limited',    badgeClass:'badge-gold', bg:'#1a2e00', num:'11' },
+      { id:6,  sport:'football',   name:'Club Legend',      team:'Manchester United',      emoji:'⚽', price:'$41', badge:'',           badgeClass:'',           bg:'#2e0000', num:'7'  },
+      { id:7,  sport:'basketball', name:'Court King',       team:'LA Lakers',              emoji:'🏀', price:'$36', badge:'Hot',        badgeClass:'badge-red',  bg:'#2a0a1a', num:'23' },
+      { id:8,  sport:'basketball', name:'Slam Dunk',        team:'Chicago Bulls',          emoji:'🏀', price:'$38', badge:'',           badgeClass:'',           bg:'#2e0a0a', num:'33' },
+      { id:9,  sport:'basketball', name:'Finals Edition',   team:'Golden State Warriors',  emoji:'🏀', price:'$42', badge:'New',        badgeClass:'badge-dark', bg:'#001a2e', num:'30' },
+      { id:10, sport:'kabaddi',    name:'Pro Kabaddi',      team:'Patna Pirates',          emoji:'🤼', price:'$24', badge:'',           badgeClass:'',           bg:'#1a0a2e', num:'1'  },
+      { id:11, sport:'kabaddi',    name:'Super Raider',     team:'Tamil Thalaivas',        emoji:'🤼', price:'$26', badge:'New',        badgeClass:'badge-dark', bg:'#2e1a0a', num:'6'  },
+      { id:12, sport:'hockey',     name:'Field Classic',    team:'India Hockey',           emoji:'🏑', price:'$28', badge:'Bestseller', badgeClass:'badge-red',  bg:'#002e1a', num:'16' },
+      { id:13, sport:'hockey',     name:'Ice Pro',          team:'NHL All Stars',          emoji:'🏒', price:'$35', badge:'',           badgeClass:'',           bg:'#001424', num:'99' },
+    ];
+
+    let active = 'all';
+
+    function filter(sport, el) {
+      active = sport;
+      document.querySelectorAll('.tab').forEach(t => t.classList.remove('active'));
+      el.classList.add('active');
+      const label = sport === 'all' ? 'All Jerseys' : sport.charAt(0).toUpperCase() + sport.slice(1) + ' Jerseys';
+      document.getElementById('section-label').textContent = label;
+      render();
+    }
+
+    function render() {
+      const data = active === 'all' ? jerseys : jerseys.filter(j => j.sport === active);
+      document.getElementById('count').textContent = data.length + ' items';
+      const g = document.getElementById('grid');
+      if (!data.length) {
+        g.innerHTML = '<div class="empty">No jerseys found for this sport yet. Check back soon!</div>';
+        return;
+      }
+      g.innerHTML = data.map(j => `
+        <div class="card">
+          <div class="card-img" style="background:${j.bg}">
+            <span class="jersey-emoji">${j.emoji}</span>
+            <span class="jersey-number">${j.num}</span>
+            ${j.badge ? `<div class="badge ${j.badgeClass}">${j.badge}</div>` : ''}
+          </div>
+          <div class="card-body">
+            <div class="card-sport">${j.sport}</div>
+            <div class="card-name">${j.name}</div>
+            <div class="card-team">${j.team}</div>
+            <div class="card-footer">
+              <span class="price">${j.price}</span>
+              <button class="buy-btn" onclick="addToCart('${j.name}')">Add to Cart</button>
+            </div>
+          </div>
+        </div>
+      `).join('');
+    }
+
+    let cartCount = 0;
+    function addToCart(name) {
+      cartCount++;
+      document.querySelector('.nav-cart').textContent = '🛒 Cart (' + cartCount + ')';
+      alert('✅ "' + name + '" added to cart!\n\nTo enable real checkout, connect this to Shopify, WooCommerce, or Stripe.');
+    }
+
+    render();
+  </script>
+</body>
+</html>
